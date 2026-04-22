@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <title>TP1 Spring</title>
+</head>
+<body>
+<h1>Commande n° <span th:text="${commande.id}"></span></h1>
+
+<p>
+    Date :
+    <span th:text="${#temporals.format(commande.date_commande, 'dd/MM/yyyy')}"></span>
+</p>
+
+<h2>Lignes</h2>
+
+<table border="1">
+    <tr>
+        <th>Libellé</th>
+        <th>Quantité</th>
+        <th>Prix</th>
+    </tr>
+
+    <tr th:each="ligne : ${commande.lignes}">
+        <td th:text="${ligne.libelle}"></td>
+        <td th:text="${ligne.quantite}"></td>
+        <td th:text="${ligne.prix}"></td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(commande.lignes)}">
+        <td colspan="3">Aucune ligne</td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/commandes}">
+    <button>Retour</button>
+</a>
+
+<br>
+
+
+
+</body>
+</html>

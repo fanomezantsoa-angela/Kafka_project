@@ -1,0 +1,61 @@
+<html xmlns:th="https://www.thymeleaf.org" >
+<body>
+
+<h1>Liste des commandes</h1>
+<table border="1">
+    <tr><th>Numéro  commande</th><th>Date</th><th>Action</th></tr>
+    <tr th:each="commande : ${commandes}">
+        <td th:text="${commande.id}" />
+        <td th:text="${#temporals.format(commande.date_commande, 'dd/MM/yyyy')}"></td>
+        <td>
+            <form th:action="@{/validerCommande}" method="post">
+                <input type="hidden" name="commandeId" th:value="${commande.id}">
+                <button type="submit">Valider la commande</button>
+            </form>
+            <a th:href="@{/commande/{id}(id=${commande.id})}">
+                <button>Voir lignes</button>
+            </a>
+        </td>
+
+</table>
+
+
+<br>
+
+
+<form action="/CreateCommande"
+      method="POST">
+<button> Nouvelle commande </button>
+
+</form>
+
+
+<table border="1">
+    <tr><th>Id</th><th>Libellé</th><th>Quantité</th> <th>Supprimer</th></tr>
+    <tr th:each="ligne : ${lignes}">
+        <td th:text="${ligne.id}" />
+        <td th:text="${ligne.libelle}" />
+        <td th:text="${ligne.quantite}" />
+        <td><form th:action="@{/deleteLigne}" method="post">
+            <input type="hidden" name="ligne_id" th:value="${ligne.id}">
+            <button type="submit">Supprimer</button>
+        </form></td>
+    </tr>
+</table>
+<form action="/CreateLigne"
+      method="POST">
+   Libellé <input name="libelle">
+   Quantité <input name="quantite">
+    Prix <input name="prix">
+    Num commande
+    <select name="id_commande" required>
+        <option value="" disabled selected>-- Choisir une commande --</option>
+        <option th:each="commande : ${commandes}"
+                th:value="${commande.id}"
+                th:text="'Commande n° ' + ${commande.id}">
+        </option>
+    </select>
+    <input type="SUBMIT">
+</form>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <title>TP1 Spring</title>
+</head>
+<body>
+
+
+<br>
+
+
+
+<form action="/CreateClient"
+      method="POST">
+    <p th:text="${response_registration}"></p>
+    <h4>Sign in</h4>
+    Nom <input name="lastname">
+    Prénom <input name="firstname">
+    Email <input type="email" name="email">
+    Mot de passe <input type="password" name="password">
+    <input type="SUBMIT">
+</form>
+<form action="/Connexion"
+      method="POST">
+    <p th:text="${error}"></p>
+    <p th:text="${response}"></p>
+    <h4>Sign up</h4>
+    Email <input type="email" name="email">
+    Mot de passe <input type="password" name="password">
+    <input type="SUBMIT">
+</form>
+
+<a href="/commandes">Gestion de commande</a>
+
+</body>
+</body>
+</html>

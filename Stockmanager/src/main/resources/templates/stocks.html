@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion des Stocks</title>
+</head>
+<body>
+
+<h1>Liste des Stocks</h1>
+
+<div th:if="${message}" th:text="${message}"></div>
+<div th:if="${error}" th:text="${error}"></div>
+
+<table border="1">
+  <thead>
+  <tr>
+    <th>ID Produit</th>
+    <th>Quantité</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:if="${#lists.isEmpty(stocks)}">
+    <td colspan="2">Aucun stock disponible</td>
+  </tr>
+  <tr th:each="stock : ${stocks}">
+    <td th:text="${stock.produitId}"></td>
+    <td th:text="${stock.quantite}"></td>
+  </tr>
+  </tbody>
+</table>
+
+<br>
+
+<h2>Ajouter un Stock</h2>
+<form action="/ajouterStock" method="post">
+  ID Produit: <input type="number" name="produitId" required>
+  Quantité: <input type="number" name="quantite" required>
+  <button type="submit">Ajouter</button>
+</form>
+
+</body>
+</html>
